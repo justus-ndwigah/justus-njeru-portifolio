@@ -222,3 +222,130 @@
 @keyframes ledBlink{0%,100%{opacity:1}50%{opacity:0.25}}
 .skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem}
 .skill-tags .stack-tag i{margin-right:0.4rem;color:var(--accent)}
+
+/* =====================================================
+   Refined cards: neutral outlines by default;
+   a single teal outline only on key items
+   ===================================================== */
+/* hover lift that also works on scroll-revealed cards */
+.motion-ready .skill-card.reveal.is-visible:hover,.motion-ready .project-card.reveal.is-visible:hover,.motion-ready .design-card.reveal.is-visible:hover,.motion-ready .cert-card.reveal.is-visible:hover{transform:translateY(-4px);transition-delay:0ms}
+.motion-ready .contact-item.reveal.is-visible:hover{transform:translateX(4px);transition-delay:0ms}
+
+/* ---------- Experience ---------- */
+.timeline{padding-left:2rem}
+.timeline-item{padding:1.5rem 1.75rem;margin-bottom:1.75rem;background:var(--surface);border:1px solid var(--border);border-radius:0.85rem;transition:opacity 0.6s ease,transform 0.6s ease,border-color 0.3s ease}
+.timeline-item.is-current{border-color:rgba(0,212,170,0.55)}
+.timeline-item.visible:hover{transform:translateY(-3px);border-color:rgba(0,212,170,0.4)}
+.timeline-dot{left:calc(-2rem - 5px);top:2rem;background:var(--bg);border:2px solid var(--muted);box-shadow:none}
+.timeline-item.is-current .timeline-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 12px var(--accent)}
+.timeline-dot::after{content:'';position:absolute;left:100%;top:50%;width:26px;height:1px;background:var(--border)}
+.timeline-item.is-current .timeline-dot::after{background:rgba(0,212,170,0.55)}
+.tl-head{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem}
+.timeline-period{margin:0;color:var(--muted)}
+.timeline-item.is-current .timeline-period{color:var(--accent)}
+.tl-badge{font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.12rem 0.6rem;border-radius:1rem;border:1px solid var(--border);color:var(--muted)}
+.tl-badge.now{border-color:rgba(0,212,170,0.55);color:var(--accent)}
+@media (max-width:600px){.timeline{padding-left:1.25rem}.timeline-item{padding:1.25rem 1.1rem}.timeline-dot{left:calc(-1.25rem - 5px)}.timeline-dot::after{width:14px}}
+
+/* ---------- Projects, education, contact ---------- */
+.project-card.featured{border-color:rgba(0,212,170,0.55)}
+.edu-card{margin-bottom:2.5rem;padding:1.75rem;background:var(--surface);border:1px solid rgba(0,212,170,0.55);border-radius:0.85rem}
+.edu-years{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.5rem}
+.edu-title{font-size:1.1rem;font-weight:600;margin-bottom:0.2rem}
+.edu-school{color:var(--muted);font-size:0.88rem}
+.contact-cta{border-color:rgba(0,212,170,0.55)}
+
+
+/* =====================================================
+   Skill icons (skill cards only) + glow on hover / focus
+   ===================================================== */
+.skill-card{display:flex;flex-direction:column}
+.skill-icons{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:auto;padding-top:1.1rem}
+.skill-icons span{--ic:var(--muted);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:0.95rem;color:var(--ic);border:1px solid var(--border);background:rgba(10,20,38,0.6);transition:border-color 0.3s ease,box-shadow 0.3s ease,transform 0.3s ease}
+.skill-card:hover .skill-icons span,.skill-card:focus-within .skill-icons span{border-color:var(--ic);box-shadow:0 0 12px var(--ic)}
+.skill-card:hover .skill-icons span{transform:translateY(-2px)}
+.skill-card:hover .skill-icons span:nth-child(2){transition-delay:0.04s}
+.skill-card:hover .skill-icons span:nth-child(3){transition-delay:0.08s}
+.skill-card:hover .skill-icons span:nth-child(4){transition-delay:0.12s}
+.skill-card:hover .skill-icons span:nth-child(5){transition-delay:0.16s}
+
+/* let the glow animate on scroll-revealed cards and respond instantly */
+.motion-ready .reveal{transition-property:opacity,transform,box-shadow,border-color;transition-duration:0.65s,0.65s,0.3s,0.3s}
+.motion-ready .reveal.is-visible:hover{transition-delay:0ms}
+.edu-card{transition:box-shadow 0.3s ease,border-color 0.3s ease}
+
+/* the glow: each card glows in its own colour (--g = r,g,b) */
+.skill-card,.timeline-item,.project-card,.design-card,.cert-card,.edu-card,.contact-item,.contact-cta{--g:0,212,170}
+.skill-card:hover,.project-card:hover,.design-card:hover,.cert-card:hover,.edu-card:hover,.contact-item:hover,.contact-cta:hover,
+.timeline-item:hover,.timeline-item.visible:hover,.timeline-item.is-current:hover,
+.skill-card:focus-within,.project-card:focus-within,.design-card:focus-within,.cert-card:focus-within,.contact-item:focus-visible,.contact-cta:focus-within{
+  border-color:rgba(var(--g),0.9);
+  box-shadow:0 0 0 1px rgba(var(--g),0.4),0 0 26px rgba(var(--g),0.34),0 16px 38px -16px rgba(var(--g),0.55)}
+
+/* skills: sky, green, pink, violet, amber, orange, rose, teal */
+.skill-card:nth-child(1){--g:56,189,248}
+.skill-card:nth-child(2){--g:52,211,153}
+.skill-card:nth-child(3){--g:244,114,182}
+.skill-card:nth-child(4){--g:167,139,250}
+.skill-card:nth-child(5){--g:251,191,36}
+.skill-card:nth-child(6){--g:249,115,22}
+.skill-card:nth-child(7){--g:251,113,133}
+.skill-card:nth-child(8){--g:45,212,191}
+/* experience */
+.timeline-item:nth-child(1){--g:167,139,250}
+.timeline-item:nth-child(2){--g:45,212,191}
+.timeline-item:nth-child(3){--g:249,115,22}
+.timeline-item:nth-child(4){--g:251,191,36}
+.timeline-item:nth-child(5){--g:52,211,153}
+/* projects */
+.project-card:nth-child(1){--g:167,139,250}
+.project-card:nth-child(2){--g:56,189,248}
+.project-card:nth-child(3){--g:249,115,22}
+.project-card:nth-child(4){--g:34,211,238}
+.project-card:nth-child(5){--g:251,191,36}
+.project-card:nth-child(6){--g:52,211,153}
+/* design work */
+.design-card:nth-child(1){--g:244,114,182}
+.design-card:nth-child(2){--g:96,165,250}
+.design-card:nth-child(3){--g:249,115,22}
+.design-card:nth-child(4){--g:52,211,153}
+.design-card:nth-child(5){--g:251,191,36}
+.design-card:nth-child(6){--g:45,212,191}
+/* education & certificates */
+.edu-card{--g:251,191,36}
+.cert-card:nth-child(1){--g:45,212,191}
+.cert-card:nth-child(2){--g:69,137,255}
+.cert-card:nth-child(3){--g:33,163,102}
+.cert-card:nth-child(4){--g:242,80,34}
+.cert-card:nth-child(5){--g:34,211,238}
+.cert-card:nth-child(6){--g:244,114,182}
+.cert-card:nth-child(7){--g:167,139,250}
+/* contact */
+.contact-item:nth-child(1){--g:52,211,153}
+.contact-item:nth-child(2){--g:249,115,22}
+.contact-item:nth-child(3){--g:96,165,250}
+.contact-item:hover{color:var(--text)}
+
+/* skill card top bar follows each card's glow colour */
+.skill-card::before{background:rgb(var(--g))}
+
+
+/* ---------- Project screenshots (browser-style preview) ---------- */
+.project-shot{display:block;position:relative;text-decoration:none;border-bottom:1px solid var(--border);background:#0a1426}
+.shot-bar{display:flex;align-items:center;gap:0.35rem;height:30px;padding:0 0.75rem;background:#0d1a30;border-bottom:1px solid var(--border)}
+.shot-dot{width:8px;height:8px;border-radius:50%;background:#2a3a58}
+.shot-dot:nth-child(1){background:#f87171}.shot-dot:nth-child(2){background:#fbbf24}.shot-dot:nth-child(3){background:#34d399}
+.shot-url{margin-left:0.6rem;flex:1;min-width:0;padding:0.12rem 0.6rem;border-radius:1rem;background:rgba(255,255,255,0.05);color:var(--muted);font-family:'DM Mono',monospace;font-size:0.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot-frame{display:block;aspect-ratio:16/9;overflow:hidden}
+.shot-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 0.6s cubic-bezier(.2,.8,.2,1)}
+.project-card:hover .shot-frame img{transform:scale(1.04)}
+.shot-cta{position:absolute;left:50%;bottom:1rem;transform:translate(-50%,8px);padding:0.45rem 1rem;border-radius:2rem;background:rgba(7,16,31,0.88);border:1px solid rgba(var(--g),0.9);color:#fff;font-size:0.78rem;font-weight:500;opacity:0;transition:opacity 0.3s ease,transform 0.3s ease;pointer-events:none;white-space:nowrap}
+@media (hover:hover){.project-shot:hover .shot-cta,.project-shot:focus-visible .shot-cta{opacity:1;transform:translate(-50%,0)}}
+.project-shot:focus-visible{outline:2px solid rgb(var(--g));outline-offset:-2px}
+
+/* ---------- Coloured project skills + always-visible link cue on touch screens ---------- */
+.project-stack{gap:0.45rem;margin-bottom:1.25rem}
+.project-stack .stack-tag{--t:var(--accent);display:inline-flex;align-items:center;gap:0.45rem;padding:0.28rem 0.7rem;border-radius:2rem;color:#eaf2ff;background:rgba(10,20,38,0.9);border:1px solid var(--t);transition:box-shadow 0.3s ease}
+.project-stack .stack-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--t);box-shadow:0 0 8px var(--t)}
+.project-card:hover .project-stack .stack-tag{box-shadow:0 0 10px -2px var(--t)}
+@media (hover:none){.shot-cta{opacity:1;transform:translate(-50%,0)}}
