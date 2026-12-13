@@ -114,3 +114,21 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+
+/* ---------- Glow the cards that are on screen while scrolling ---------- */
+(function () {
+  const cards = document.querySelectorAll(
+    '.skill-card,.timeline-item,.project-card,.design-card,.cert-card,.edu-card,.contact-item,.contact-cta'
+  );
+  if (!cards.length || !('IntersectionObserver' in window)) return;
+
+  // A card is "active" while it overlaps the middle band of the screen,
+  // so the glow follows the reader as they scroll (no hover or tap needed).
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      e.target.classList.toggle('is-active', e.isIntersecting);
+    });
+  }, { rootMargin: '-32% 0px -32% 0px', threshold: 0 });
+
+  cards.forEach(function (c) { io.observe(c); });
+})();
