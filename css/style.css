@@ -349,3 +349,15 @@
 .project-stack .stack-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--t);box-shadow:0 0 8px var(--t)}
 .project-card:hover .project-stack .stack-tag{box-shadow:0 0 10px -2px var(--t)}
 @media (hover:none){.shot-cta{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- Scroll-active glow: cards in the middle of the screen glow on their own ---------- */
+.timeline-item{transition:opacity 0.6s ease,transform 0.6s ease,border-color 0.5s ease,box-shadow 0.5s ease}
+.skill-card.is-active,.project-card.is-active,.design-card.is-active,.cert-card.is-active,.edu-card.is-active,.contact-item.is-active,.contact-cta.is-active,.timeline-item.is-active{
+  border-color:rgba(var(--g),0.9);
+  box-shadow:0 0 0 1px rgba(var(--g),0.4),0 0 26px rgba(var(--g),0.34),0 16px 38px -16px rgba(var(--g),0.55)}
+.skill-card.is-active::before{transform:scaleX(1)}
+.skill-card.is-active .skill-icons span{border-color:var(--ic);box-shadow:0 0 12px var(--ic)}
+.project-card.is-active .project-stack .stack-tag{box-shadow:0 0 10px -2px var(--t)}
+.project-card.is-active .shot-frame img{transform:scale(1.03)}
+.timeline-item.is-active .timeline-dot{background:rgb(var(--g));border-color:rgb(var(--g));box-shadow:0 0 14px rgb(var(--g))}
+.timeline-item.is-active .timeline-dot::after{background:rgba(var(--g),0.6)}
