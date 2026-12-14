@@ -482,3 +482,30 @@ html.menu-open{overflow:hidden}
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .timeline-item, .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+
+/* ---------- Desktop rendering optimisation ----------
+   Keep the visual layout and orbit artwork, but stop background-position,
+   filter/box-shadow and top-position animations that can trigger paint/layout.
+   Mobile rules remain unchanged.
+*/
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  body {
+    animation: none;
+    background-attachment: scroll;
+  }
+  body::before,
+  body::after {
+    animation: none;
+  }
+  .hero-photo-wrap {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 0 40px rgba(0, 212, 170, 0.2);
+  }
+  .hero-photo-wrap::after {
+    animation: none;
+    opacity: 0;
+  }
+}
