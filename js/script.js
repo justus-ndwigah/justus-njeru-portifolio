@@ -3,7 +3,30 @@
    ========================================================== */
 
 /* ---------- Code toggle, lightbox & scroll reveal ---------- */
-function toggleCode(id, button){const codeBlock = document.getElementById(id);if (!codeBlock) {console.error("Code block not found:", id);return;}codeBlock.classList.toggle("show");const text = button.querySelector("span:first-child");const arrow = button.querySelector("span:last-child");if (codeBlock.classList.contains("show")) {text.textContent = "Hide Code Snippet";arrow.textContent = "▲";} else {text.textContent = "View Code Snippet";arrow.textContent = "▼";}}
+let prismPromise;
+function loadPrism() {
+  if (window.Prism) return Promise.resolve(window.Prism);
+  if (prismPromise) return prismPromise;
+  prismPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js";
+    script.defer = true;
+    script.onload = () => resolve(window.Prism);
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  return prismPromise;
+}
+function toggleCode(id, button) {
+  const codeBlock = document.getElementById(id);
+  if (!codeBlock) return;
+  const isOpen = codeBlock.classList.toggle("show");
+  const text = button.querySelector("span:first-child");
+  const arrow = button.querySelector("span:last-child");
+  if (text) text.textContent = isOpen ? "Hide Code Snippet" : "View Code Snippet";
+  if (arrow) arrow.textContent = isOpen ? "▲" : "▼";
+  if (isOpen) loadPrism().then(() => window.Prism && window.Prism.highlightAllUnder(codeBlock)).catch(() => {});
+}
   function openLightbox(id){
     const box = document.getElementById(id);
     // Load the full image / PDF only when the viewer is opened
@@ -114,24 +137,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
-
-/* ---------- Glow the cards that are on screen while scrolling ---------- */
-(function () {
-  const cards = document.querySelectorAll(
-    '.skill-card,.timeline-item,.project-card,.design-card,.cert-card,.edu-card,.contact-item,.contact-cta'
-  );
-  if (!cards.length || !('IntersectionObserver' in window)) return;
-
-  // A card is "active" while it overlaps the middle band of the screen,
-  // so the glow follows the reader as they scroll (no hover or tap needed).
-  const io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      e.target.classList.toggle('is-active', e.isIntersecting);
-    });
-  }, { rootMargin: '-32% 0px -32% 0px', threshold: 0 });
-
-  cards.forEach(function (c) { io.observe(c); });
-})();
 
 /* ---------- Mobile header menu (hamburger) ---------- */
 (function () {
