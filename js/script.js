@@ -2,7 +2,6 @@
    Justus Ndwiga Njeru — Portfolio scripts
    ========================================================== */
 
-
 /* ---------- Code toggle, lightbox & scroll reveal ---------- */
 let prismPromise;
 function loadPrism() {
