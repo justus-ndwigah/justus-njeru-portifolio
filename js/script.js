@@ -63,6 +63,28 @@ function toggleCode(id, button) {
     revealGroups.forEach(element => revealObserver.observe(element));
   }
 
+
+/* ---------- Automatic in-view card glow ---------- */
+(function () {
+  const glowCards = document.querySelectorAll(
+    '.skill-card, .project-card, .design-card, .cert-card, .edu-card, .contact-item, .contact-cta, .timeline-item'
+  );
+
+  if (!glowCards.length || !('IntersectionObserver' in window)) return;
+
+  const glowObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      // Glow only while the card is actually within the visible viewport.
+      entry.target.classList.toggle('is-active', entry.isIntersecting);
+    });
+  }, {
+    threshold: 0.18,
+    rootMargin: '-8% 0px -8% 0px'
+  });
+
+  glowCards.forEach((card) => glowObserver.observe(card));
+})();
+
 /* ---------- Animated stat counters ---------- */
 document.addEventListener("DOMContentLoaded", function () {
 
