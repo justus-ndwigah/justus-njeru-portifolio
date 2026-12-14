@@ -428,3 +428,19 @@ html.menu-open{overflow:hidden}
   .footer-col a{font-size:0.86rem}
   .footer-bottom{flex-direction:column;align-items:flex-start}
 }
+
+
+/* ---------- Performance and accessibility refinements ---------- */
+@media (max-width: 768px), (hover: none) {
+  body { background-attachment: scroll; animation: none; }
+  body::before, body::after { animation: none; }
+  .orbit-circle { animation: none !important; }
+  .hero-photo-wrap::after { animation: none; }
+  .hero-photo-wrap { box-shadow: 0 0 22px rgba(0,212,170,0.14); }
+  nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .timeline-item, .reveal { opacity: 1 !important; transform: none !important; }
+}
