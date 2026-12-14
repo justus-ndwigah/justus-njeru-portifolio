@@ -132,3 +132,60 @@ document.addEventListener("DOMContentLoaded", function () {
 
   cards.forEach(function (c) { io.observe(c); });
 })();
+
+/* ---------- Mobile header menu (hamburger) ---------- */
+(function () {
+  const nav = document.querySelector('nav');
+  const links = nav && nav.querySelector('.nav-links');
+  if (!nav || !links) return;
+
+  // Build the button and the dropdown from the existing desktop links
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'nav-toggle';
+  btn.setAttribute('aria-label', 'Open menu');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'mobile-menu');
+  btn.innerHTML = '<span></span><span></span><span></span>';
+
+  const menu = document.createElement('div');
+  menu.className = 'mobile-menu';
+  menu.id = 'mobile-menu';
+  links.querySelectorAll('a').forEach(function (a) {
+    const item = document.createElement('a');
+    item.href = a.getAttribute('href');
+    item.textContent = a.textContent;
+    menu.appendChild(item);
+  });
+  const cta = document.createElement('a');
+  cta.className = 'menu-cta';
+  cta.href = 'mailto:justusndwigah@gmail.com';
+  cta.textContent = 'Get in touch';
+  menu.appendChild(cta);
+
+  nav.appendChild(btn);
+  nav.appendChild(menu);
+
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+  }
+
+  btn.addEventListener('click', function () {
+    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false);               // close after choosing a link
+  });
+  document.addEventListener('click', function (e) {
+    if (!nav.contains(e.target)) setOpen(false);              // tap outside to close
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { setOpen(false); btn.focus(); }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) setOpen(false);              // reset when rotated / resized to desktop
+  });
+})();
