@@ -130,10 +130,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 // Small final pop
                 stat.classList.remove("pop");
-
-                void stat.offsetWidth;
-
-                stat.classList.add("pop");
+                requestAnimationFrame(() => stat.classList.add("pop"));
               }
             }
 
