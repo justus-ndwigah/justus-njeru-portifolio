@@ -376,11 +376,12 @@
 }
 .skill-card.is-active::before { transform: scaleX(1); }
 .skill-card.is-active .skill-icons span {
-  border-color: rgba(var(--ic), 0.75);
-  box-shadow: 0 0 6px rgba(var(--ic), 0.18);
+  border-color: var(--ic);
+  box-shadow: 0 0 6px var(--ic);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ic) 45%, transparent);
 }
 .project-card.is-active .project-stack .stack-tag {
-  border-color: rgba(var(--t), 0.8);
+  border-color: var(--t);
 }
 .timeline-item.is-active .timeline-dot {
   background: rgb(var(--g));
@@ -548,3 +549,17 @@ html.menu-open{overflow:hidden}
     transition: none;
   }
 }
+
+/* =====================================================
+   Design cards: show every image whole, in its own proportions
+   (cards stack in columns, each as tall as its image).
+   Clicking still opens the full-size viewer.
+   ===================================================== */
+.design-grid{display:block;column-count:1;column-gap:1.5rem}
+@media (min-width:560px){.design-grid{column-count:2}}
+@media (min-width:900px){.design-grid{column-count:3}}
+@media (min-width:1240px){.design-grid{column-count:4}}
+.design-card{display:block;margin:0 0 1.5rem;break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid}
+.design-img-wrap{height:auto;line-height:0;background:#0a1426}
+.design-img-wrap img{display:block;width:100%;height:auto;object-fit:contain}
+.design-card:hover .design-img-wrap img{transform:none}
